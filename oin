@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Compteur 1%</title>
+ <style>
+ body { font-family: Arial, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; background: #f5f7fb; }
+ .box { width: 320px; text-align: center; }
+ .bar {
+ width: 100%; height: 24px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 16px 0;
+ }
+ .fill {
+ height: 100%; width: 0%; background: #4f46e5; transition: width .2s ease;
+ }
+ button { padding: 12px 18px; border: 0; border-radius: 10px; background: #111827; color: #fff; cursor: pointer; }
+ .percent { font-size: 24px; font-weight: bold; }
+ </style>
+</head>
+<body>
+ <div class="box">
+ <div class="percent" id="percent">0%</div>
+ <div class="bar"><div class="fill" id="fill"></div></div>
+ <button onclick="addOne()">Cliquer +1%</button>
+ </div>
+
+ <script>
+ let value = 0;
+
+ function addOne() {
+ value += 1;
+ if (value > 100) value = 1; // revient à 1 après 100
+ if (value === 100) {
+ document.getElementById('percent').textContent = '100%';
+ document.getElementById('fill').style.width = '100%';
+ setTimeout(() => {
+ value = 0;
+ document.getElementById('percent').textContent = '0%';
+ document.getElementById('fill').style.width = '0%';
+ }, 300);
+ return;
+ }
+ document.getElementById('percent').textContent = value + '%';
+ document.getElementById('fill').style.width = value + '%';
+ }
+ </script>
+</body>
+</html>
